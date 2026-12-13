@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4N Home Stay | Luxury Golden Temple View Homestay, Amritsar</title>
+  <meta name="description" content="4N Home Stay in Katra Ahluwalia, Amritsar. Open 24 Hours. Real Golden Temple terrace view, luxury heritage rooms, and instant WhatsApp booking." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Custom Royal Amritsar Heritage Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            sand: '#F2EADF',
+            espresso: '#15110E',
+            gold: {
+              DEFAULT: '#C89232',
+              champagne: '#E6C27A',
+              dark: '#9E6E1A',
+            },
+            maroon: '#6E1E1E',
+            ink: '#221B15',
+            muted: '#665A4F',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #FAF7F2;
+      color: #221B15;
+      overflow-x: hidden;
+    }
+
+    /* Live 24-Hour Green Pulsing Dot */
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.35); }
+    }
+    .live-dot {
+      animation: livePulse 1.8s infinite;
+    }
+
+    /* Smooth 5-Page Switching */
+    .page-section {
+      display: none;
+    }
+    .page-section.active {
+      display: block;
+      animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* GPU-Accelerated Scroll-Reveal (Zero Lag on Mobile) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+
+    /* Desktop Nav Underline Animation */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #C89232, #E6C27A);
+      transition: width 0.3s ease;
+    }
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* FAQ Accordion Smooth Transition */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-20 md:pb-0 selection:bg-gold/25 selection:text-espresso">
+
+  <!-- ==================== STICKY TOP STATUS BAR ==================== -->
+  <div class="bg-espresso text-[#F3E6CE] text-xs py-2.5 px-4 border-b border-gold/20">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center md:justify-between gap-x-5 gap-y-1">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="live-dot inline-block w-2 h-2 rounded-full bg-[#25D366] shadow-[0_0_8px_#25D366]"></span>
+        <span>Open 24 Hours — Direct Check-in Anytime</span>
+      </div>
+      <div class="hidden lg:flex items-center gap-2 text-[#F3E6CE]/80">
+        <span>📍 Bansa Wala Bazar, Atta Mandi, Katra Ahluwalia, Amritsar 143006</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+917009122114" class="text-gold-champagne font-semibold hover:text-white transition-colors">
+          📞 070091 22114
+        </a>
+        <a href="https://wa.me/917009122114" target="_blank" class="hidden sm:inline-flex items-center gap-1 text-[#25D366] font-semibold hover:underline">
+          💬 WhatsApp Desk
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY LUXURY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/92 backdrop-blur-md border-b border-gold/20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-gold-dark text-white flex items-center justify-center font-serif text-2xl font-bold shadow-md shadow-gold/30 group-hover:scale-105 transition-transform">
+          4N
+        </div>
+        <div>
+          <span class="block font-serif text-2xl font-bold leading-none text-espresso tracking-wide">4N Home Stay</span>
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-gold-dark font-bold mt-1">Golden Temple View • Amritsar</span>
+        </div>
+      </button>
+
+      <!-- Desktop 5-Page Links -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-link active text-sm font-semibold text-gold-dark transition-colors">Home</button>
+        <button data-nav="rooms" onclick="navigateTo('rooms')" class="nav-link text-sm font-medium text-ink hover:text-gold-dark transition-colors">Rooms & Suites</button>
+        <button data-nav="terrace" onclick="navigateTo('terrace')" class="nav-link text-sm font-medium text-ink hover:text-gold-dark transition-colors">Terrace View</button>
+        <button data-nav="location" onclick="navigateTo('location')" class="nav-link text-sm font-medium text-ink hover:text-gold-dark transition-colors">About & Location</button>
+        <button data-nav="book" onclick="navigateTo('book')" class="bg-gradient-to-r from-gold to-gold-dark text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-gold/25 hover:-translate-y-0.5 transition-all">
+          Book Now
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-sand text-espresso hover:bg-gold/20 transition-colors" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== FULLSCREEN MOBILE MENU DRAWER ==================== -->
+  <div id="mobileMenu" class="fixed inset-0 z-50 bg-espresso/95 backdrop-blur-lg flex flex-col items-center justify-center gap-6 opacity-0 pointer-events-none transition-opacity duration-300">
+    <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 w-12 h-12 rounded-full border border-gold/40 text-gold-champagne text-2xl flex items-center justify-center hover:bg-white/10" aria-label="Close Menu">
+      &times;
+    </button>
+    <div class="text-center mb-2">
+      <span class="text-xs uppercase tracking-[0.25em] text-gold-champagne">4N Home Stay • Amritsar</span>
+    </div>
+    <button data-mnav="home" onclick="mobileNav('home')" class="font-serif text-3xl text-gold-champagne font-semibold">Home</button>
+    <button data-mnav="rooms" onclick="mobileNav('rooms')" class="font-serif text-3xl text-ivory hover:text-gold-champagne transition-colors">Rooms & Suites</button>
+    <button data-mnav="terrace" onclick="mobileNav('terrace')" class="font-serif text-3xl text-ivory hover:text-gold-champagne transition-colors">Real Terrace View</button>
+    <button data-mnav="location" onclick="mobileNav('location')" class="font-serif text-3xl text-ivory hover:text-gold-champagne transition-colors">About & Location</button>
+    <button data-mnav="book" onclick="mobileNav('book')" class="mt-3 bg-gradient-to-r from-gold to-gold-dark text-white font-semibold px-8 py-3.5 rounded-full shadow-xl">
+      💬 Book Instant on WhatsApp
+    </button>
+    <a href="tel:+917009122114" class="mt-2 text-sm text-ivory/75">📞 24x7 Desk: 070091 22114</a>
+  </div>
+
+  <!-- ======================================================================
+       PAGE 1: HOME
+  ====================================================================== -->
+  <main id="page-home" class="page-section active">
+    <!-- 1.1 Cinematic Full-Viewport Hero -->
+    <section class="relative min-h-[88vh] flex items-center bg-espresso text-white overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1600&q=80"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1583821017783-4333717df070?auto=format&fit=crop&w=1600&q=80';"
+        alt="Sri Harmandir Sahib Golden Temple Amritsar Real View"
+        class="absolute inset-0 w-full h-full object-cover opacity-60 scale-[1.02]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/60 to-espresso/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-espresso via-transparent to-espresso/40"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28 w-full">
+        <div class="max-w-2xl">
+          <div class="reveal inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-gold-champagne/40 text-gold-champagne text-xs font-semibold uppercase tracking-[0.18em] px-4 py-2 rounded-full mb-6">
+            <span class="live-dot w-2 h-2 rounded-full bg-[#25D366]"></span>
+            Open 24 Hours • Real Golden Temple Terrace View
+          </div>
+
+          <h1 class="reveal delay-100 font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.06] text-ivory mb-5">
+            Where <span class="text-gold-champagne italic font-semibold">Royal Heritage</span> Meets the Golden Temple
+          </h1>
+
+          <p class="reveal delay-200 text-base sm:text-lg text-ivory/85 leading-relaxed mb-8 max-w-xl">
+            Stay at 4N Home Stay in the historic lanes of Katra Ahluwalia, Amritsar. Step onto our open rooftop terrace for an unfiltered, soul-stirring view of Sri Harmandir Sahib—day and night.
+          </p>
+
+          <div class="reveal delay-300 flex flex-wrap gap-4">
+            <button onclick="navigateTo('book')" class="bg-gradient-to-r from-gold to-gold-dark text-white font-semibold px-7 py-3.5 rounded-full shadow-xl shadow-gold/30 hover:-translate-y-0.5 transition-all">
+              Book Direct on WhatsApp →
+            </button>
+            <button onclick="navigateTo('terrace')" class="bg-white/10 backdrop-blur-md border border-white/35 text-white font-semibold px-7 py-3.5 rounded-full hover:bg-white hover:text-espresso transition-all">
+              Explore Real Terrace View
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.2 Floating Quick-Booking Bar -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 -mt-12 relative z-20">
+      <form onsubmit="carryQuickBooking(event)" class="reveal bg-white rounded-2xl shadow-2xl shadow-espresso/15 border border-gold/25 p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+        <div>
+          <label for="qbCheckIn" class="block text-[11px] font-bold uppercase tracking-wider text-gold-dark mb-1.5">Check-in Date</label>
+          <input type="date" id="qbCheckIn" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label for="qbCheckOut" class="block text-[11px] font-bold uppercase tracking-wider text-gold-dark mb-1.5">Check-out Date</label>
+          <input type="date" id="qbCheckOut" required class="w-full px-3.5 py-2.5 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label for="qbGuests" class="block text-[11px] font-bold uppercase tracking-wider text-gold-dark mb-1.5">Guests</label>
+          <select id="qbGuests" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold">
+            <option value="1 Guest">1 Guest</option>
+            <option value="2 Guests" selected>2 Guests</option>
+            <option value="3 Guests">3 Guests</option>
+            <option value="4 Guests">4 Guests</option>
+            <option value="5+ Guests (Family Group)">5+ Guests (Family)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-espresso hover:bg-maroon text-gold-champagne font-semibold py-3 px-5 rounded-xl shadow-lg transition-colors text-sm">
+          Check Availability →
+        </button>
+      </form>
+    </div>
+
+    <!-- 1.3 4-Column Highlights / Trust Bar -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="reveal bg-white p-5 sm:p-6 rounded-2xl border border-gold/20 shadow-sm text-center">
+          <div class="text-2xl mb-2">🕒</div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso">Open 24 Hours</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Late-night & early check-in</p>
+        </div>
+        <div class="reveal delay-100 bg-white p-5 sm:p-6 rounded-2xl border border-gold/20 shadow-sm text-center">
+          <div class="text-2xl mb-2">🕌</div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso">Real Terrace View</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Direct Golden Temple sight</p>
+        </div>
+        <div class="reveal delay-200 bg-white p-5 sm:p-6 rounded-2xl border border-gold/20 shadow-sm text-center">
+          <div class="text-2xl mb-2">🚶</div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso">Walking Distance</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Minutes to Harmandir Sahib</p>
+        </div>
+        <div class="reveal delay-300 bg-white p-5 sm:p-6 rounded-2xl border border-gold/20 shadow-sm text-center">
+          <div class="text-2xl mb-2">💬</div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso">Zero Commission</h3>
+          <p class="text-xs sm:text-sm text-muted mt-1">Instant WhatsApp booking</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.4 Our Signature Rooms Preview -->
+    <section class="py-14 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="inline-block text-gold-dark bg-gold/15 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">Curated Stays</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Our Signature Rooms</h2>
+          </div>
+          <button onclick="navigateTo('rooms')" class="self-start md:self-auto text-sm font-semibold text-gold-dark hover:text-maroon transition-colors">
+            View All 4 Rooms & Suites →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Preview Card 1 -->
+          <div class="reveal bg-white rounded-2xl overflow-hidden border border-gold/20 shadow-lg shadow-espresso/5 group flex flex-col hover:-translate-y-1.5 transition-transform">
+            <div class="relative h-60 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80';"
+                alt="Deluxe Heritage Room"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute bottom-3 right-3 bg-espresso/90 backdrop-blur-sm text-gold-champagne font-bold text-sm px-4 py-1.5 rounded-full">
+                ₹1,499 / night
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-serif text-2xl font-bold text-espresso mb-2">Deluxe Heritage Room</h3>
+              <p class="text-sm text-muted mb-5">Cozy, spotless AC room designed for couples and solo devotees seeking peaceful rest near the temple.</p>
+              <button onclick="selectRoomAndBook('Deluxe Heritage Room')" class="mt-auto w-full bg-sand hover:bg-gold hover:text-white text-espresso font-semibold py-3 rounded-xl transition-colors text-sm">
+                Book This Room
+              </button>
+            </div>
+          </div>
+
+          <!-- Preview Card 2 -->
+          <div class="reveal delay-100 bg-white rounded-2xl overflow-hidden border border-gold/30 shadow-xl shadow-espresso/10 group flex flex-col hover:-translate-y-1.5 transition-transform">
+            <div class="relative h-60 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80';"
+                alt="Terrace View Premium Room"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 bg-maroon text-gold-champagne text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                Most Popular
+              </span>
+              <span class="absolute bottom-3 right-3 bg-espresso/90 backdrop-blur-sm text-gold-champagne font-bold text-sm px-4 py-1.5 rounded-full">
+                ₹1,999 / night
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-serif text-2xl font-bold text-espresso mb-2">Terrace View Premium</h3>
+              <p class="text-sm text-muted mb-5">Direct, effortless access to our Golden Temple view terrace with plush king bedding and Smart TV.</p>
+              <button onclick="selectRoomAndBook('Terrace View Premium')" class="mt-auto w-full bg-gradient-to-r from-gold to-gold-dark text-white font-semibold py-3 rounded-xl shadow-md shadow-gold/25 hover:opacity-95 transition-opacity text-sm">
+                Book This Room
+              </button>
+            </div>
+          </div>
+
+          <!-- Preview Card 3 -->
+          <div class="reveal delay-200 bg-white rounded-2xl overflow-hidden border border-gold/20 shadow-lg shadow-espresso/5 group flex flex-col hover:-translate-y-1.5 transition-transform">
+            <div class="relative h-60 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80';"
+                alt="Family Heritage Suite"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute bottom-3 right-3 bg-espresso/90 backdrop-blur-sm text-gold-champagne font-bold text-sm px-4 py-1.5 rounded-full">
+                ₹2,699 / night
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="font-serif text-2xl font-bold text-espresso mb-2">Family Heritage Suite</h3>
+              <p class="text-sm text-muted mb-5">Spacious 4-guest family suite with two plush double beds, seating corner, and warm Punjabi hospitality.</p>
+              <button onclick="selectRoomAndBook('Family Heritage Suite')" class="mt-auto w-full bg-sand hover:bg-gold hover:text-white text-espresso font-semibold py-3 rounded-xl transition-colors text-sm">
+                Book This Room
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 Cinematic Dark-Gold Split Showcase: Real Terrace Experience -->
+    <section class="py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="reveal bg-espresso text-ivory rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-2xl border border-gold/25">
+          <div class="relative min-h-[320px] lg:min-h-[460px]">
+            <img
+              src="https://images.unsplash.com/photo-1583821017783-4333717df070?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=80';"
+              alt="Real Golden Temple View from Rooftop"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-espresso/40"></div>
+            <div class="absolute bottom-5 left-5 bg-espresso/80 backdrop-blur-md border border-gold-champagne/40 px-4 py-2 rounded-full text-xs font-semibold text-gold-champagne">
+              ✨ 100% Real Unfiltered View
+            </div>
+          </div>
+          <div class="p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+            <span class="inline-block self-start text-gold-champagne bg-gold/15 text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-4">Our Signature USP</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-gold-champagne mb-4 leading-tight">The Real Golden Temple Terrace Experience</h2>
+            <p class="text-ivory/80 text-sm sm:text-base leading-relaxed mb-6">
+              Whether it is the serene golden glow of <strong class="text-white">Amrit Vela at 5:00 AM</strong> or the breathtaking <strong class="text-white">Night Illumination</strong> during Palki Sahib, our open rooftop terrace offers a peaceful front-row view of Sri Harmandir Sahib right from your homestay.
+            </p>
+            <div class="grid grid-cols-2 gap-4 mb-8">
+              <div class="bg-white/5 border border-gold/20 rounded-xl p-4">
+                <span class="text-gold-champagne font-serif text-xl font-bold block">Amrit Vela</span>
+                <span class="text-xs text-ivory/70">Morning Gurbani & Sunrise</span>
+              </div>
+              <div class="bg-white/5 border border-gold/20 rounded-xl p-4">
+                <span class="text-gold-champagne font-serif text-xl font-bold block">Night Glow</span>
+                <span class="text-xs text-ivory/70">Illuminated Golden Domes</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="navigateTo('terrace')" class="bg-gradient-to-r from-gold to-gold-dark text-white font-semibold px-6 py-3 rounded-full shadow-lg shadow-gold/25 hover:-translate-y-0.5 transition-all text-sm">
+                View Terrace Gallery →
+              </button>
+              <a href="https://wa.me/917009122114?text=Namaste%204N%20Home%20Stay!%20Please%20share%20a%20live%20video%20of%20your%20Golden%20Temple%20terrace%20view." target="_blank" class="border border-gold-champagne/50 text-gold-champagne hover:bg-gold-champagne hover:text-espresso font-semibold px-6 py-3 rounded-full transition-colors text-sm">
+                📹 Request Live Video
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.6 Signature Amenities Visual Photo Grid -->
+    <section class="py-16 md:py-22">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-gold-dark bg-gold/15 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">Thoughtful Comforts</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso mb-3">Signature Amenities</h2>
+          <p class="text-muted text-sm sm:text-base">Every detail crafted for a warm, effortless stay in the heart of Amritsar.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="reveal relative rounded-2xl overflow-hidden h-72 shadow-lg group">
+            <img
+              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80';"
+              alt="24x7 Check-in Desk"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/95 via-espresso/30 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="text-gold-champagne text-xs font-bold uppercase tracking-wider">Always Open</span>
+              <h3 class="font-serif text-2xl font-bold mt-0.5">24x7 Check-in Desk</h3>
+              <p class="text-xs text-ivory/80 mt-1">Arrive anytime by train or flight with zero hassle.</p>
+            </div>
+          </div>
+
+          <div class="reveal delay-100 relative rounded-2xl overflow-hidden h-72 shadow-lg group">
+            <img
+              src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=80';"
+              alt="Rooftop Chai Lounge"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/95 via-espresso/30 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="text-gold-champagne text-xs font-bold uppercase tracking-wider">Warm Hospitality</span>
+              <h3 class="font-serif text-2xl font-bold mt-0.5">Rooftop Chai Lounge</h3>
+              <p class="text-xs text-ivory/80 mt-1">Sip hot Amritsari masala chai overlooking the skyline.</p>
+            </div>
+          </div>
+
+          <div class="reveal delay-200 relative rounded-2xl overflow-hidden h-72 shadow-lg group">
+            <img
+              src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80';"
+              alt="High-Speed Wi-Fi & AC"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/95 via-espresso/30 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="text-gold-champagne text-xs font-bold uppercase tracking-wider">Modern Comfort</span>
+              <h3 class="font-serif text-2xl font-bold mt-0.5">High-Speed Wi-Fi & AC</h3>
+              <p class="text-xs text-ivory/80 mt-1">Climate-controlled rooms, fiber Wi-Fi & 24x7 hot water.</p>
+            </div>
+          </div>
+
+          <div class="reveal delay-300 relative rounded-2xl overflow-hidden h-72 shadow-lg group">
+            <img
+              src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=80';"
+              alt="Amritsari Travel Help"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/95 via-espresso/30 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <span class="text-gold-champagne text-xs font-bold uppercase tracking-wider">Local Guide</span>
+              <h3 class="font-serif text-2xl font-bold mt-0.5">Amritsar Travel Desk</h3>
+              <p class="text-xs text-ivory/80 mt-1">Wagah Border cabs, airport pickup & best kulcha spots.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.7 Guest Reviews -->
+    <section class="py-14 bg-sand/70 border-y border-gold/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-gold-dark bg-gold/15 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">Guest Stories</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Loved by Families & Travellers</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="reveal bg-white p-7 rounded-2xl border border-gold/20 shadow-sm">
+            <div class="text-gold text-base mb-3">★★★★★</div>
+            <p class="text-sm text-muted leading-relaxed mb-5">"Seeing the Golden Temple lit up at night right from the terrace was magical. Our train arrived at 2:30 AM and the host welcomed us warmly with zero delay. Spotless rooms!"</p>
+            <div class="flex items-center justify-between border-t border-gold/15 pt-4">
+              <div>
+                <strong class="block text-sm text-espresso">Gurpreet Kaur & Family</strong>
+                <span class="text-xs text-muted">New Delhi</span>
+              </div>
+              <span class="text-[11px] font-semibold text-gold-dark bg-gold/10 px-2.5 py-1 rounded-full">Verified Stay</span>
+            </div>
+          </div>
+
+          <div class="reveal delay-100 bg-white p-7 rounded-2xl border border-gold/20 shadow-sm">
+            <div class="text-gold text-base mb-3">★★★★★</div>
+            <p class="text-sm text-muted leading-relaxed mb-5">"Best location in Katra Ahluwalia—just a short walk to Harmandir Sahib and Jallianwala Bagh. Booking on WhatsApp was super smooth and transparent with no extra charges."</p>
+            <div class="flex items-center justify-between border-t border-gold/15 pt-4">
+              <div>
+                <strong class="block text-sm text-espresso">Rohan Malhotra</strong>
+                <span class="text-xs text-muted">Mumbai</span>
+              </div>
+              <span class="text-[11px] font-semibold text-gold-dark bg-gold/10 px-2.5 py-1 rounded-full">Verified Stay</span>
+            </div>
+          </div>
+
+          <div class="reveal delay-200 bg-white p-7 rounded-2xl border border-gold/20 shadow-sm">
+            <div class="text-gold text-base mb-3">★★★★★</div>
+            <p class="text-sm text-muted leading-relaxed mb-5">"Authentic Punjabi warmth! Watching sunrise from the rooftop with hot masala chai while listening to Gurbani is something I will cherish forever. Highly recommended."</p>
+            <div class="flex items-center justify-between border-t border-gold/15 pt-4">
+              <div>
+                <strong class="block text-sm text-espresso">Emily & Daniel Ross</strong>
+                <span class="text-xs text-muted">London, UK</span>
+              </div>
+              <span class="text-[11px] font-semibold text-gold-dark bg-gold/10 px-2.5 py-1 rounded-full">Verified Stay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.8 Bottom Booking CTA Banner -->
+    <section class="py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="reveal bg-gradient-to-r from-espresso via-[#241B15] to-maroon text-ivory rounded-3xl p-8 sm:p-12 text-center shadow-2xl border border-gold/30">
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-gold-champagne mb-4">Ready for Your Amritsar Darshan?</h2>
+          <p class="text-ivory/80 text-sm sm:text-base max-w-xl mx-auto mb-8">
+            Book directly with 4N Home Stay for the best direct tariff, 24-hour check-in, and guaranteed access to our Golden Temple view terrace.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="navigateTo('book')" class="bg-gradient-to-r from-gold to-gold-dark text-white font-semibold px-8 py-3.5 rounded-full shadow-lg hover:-translate-y-0.5 transition-all">
+              💬 Book on WhatsApp Now
+            </button>
+            <a href="tel:+917009122114" class="bg-white/10 border border-white/30 text-white font-semibold px-8 py-3.5 rounded-full hover:bg-white hover:text-espresso transition-all">
+              📞 Call 070091 22114
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       PAGE 2: ROOMS & SUITES
+  ====================================================================== -->
+  <section id="page-rooms" class="page-section">
+    <!-- Page Hero Banner -->
+    <div class="relative h-64 sm:h-80 flex items-center justify-center bg-espresso text-white overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=80"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=80';"
+        alt="4N Home Stay Luxury Rooms Amritsar"
+        class="absolute inset-0 w-full h-full object-cover opacity-45"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/45 to-espresso/60"></div>
+      <div class="relative z-10 text-center px-4">
+        <span class="inline-block text-gold-champagne bg-gold/20 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">Boutique Heritage Comfort</span>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold text-ivory">Rooms & Suites</h1>
+        <p class="text-ivory/80 text-sm sm:text-base mt-2 max-w-lg mx-auto">Spotless air-conditioned rooms with 24x7 hospitality and direct terrace access.</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <!-- Interactive Category Filter Tabs -->
+      <div class="reveal flex flex-wrap justify-center gap-2.5 mb-10" id="roomFilters">
+        <button onclick="filterRooms('all', this)" class="room-filter-btn bg-espresso text-gold-champagne font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow transition-all">All Rooms (4)</button>
+        <button onclick="filterRooms('couple', this)" class="room-filter-btn bg-white text-ink border border-gold/25 hover:border-gold font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all">Couple & Solo</button>
+        <button onclick="filterRooms('terrace', this)" class="room-filter-btn bg-white text-ink border border-gold/25 hover:border-gold font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all">Terrace Access</button>
+        <button onclick="filterRooms('family', this)" class="room-filter-btn bg-white text-ink border border-gold/25 hover:border-gold font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all">Family Suites</button>
+      </div>
+
+      <!-- 4 Detailed Room Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="roomsGrid">
+        <!-- Room 1 -->
+        <div class="room-item reveal bg-white rounded-3xl overflow-hidden border border-gold/20 shadow-lg flex flex-col group" data-category="couple">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80';"
+              alt="Deluxe Heritage Room"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute bottom-4 right-4 bg-espresso/90 backdrop-blur-sm text-gold-champagne font-bold px-4 py-1.5 rounded-full text-sm">
+              ₹1,499 <span class="text-xs font-normal text-ivory/75">/ night</span>
+            </div>
+          </div>
+          <div class="p-6 sm:p-7 flex-1 flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-serif text-3xl font-bold text-espresso">Deluxe Heritage Room</h3>
+            </div>
+            <p class="text-sm text-muted leading-relaxed mb-5">A peaceful, thoughtfully furnished sanctuary for couples or solo travellers visiting Sri Harmandir Sahib. Crisp linens, quiet interiors, and 24-hour room assistance.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">👤 2 Guests</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">🛏️ Queen Bed</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">❄️ Split AC</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">📶 Free Wi-Fi</span>
+            </div>
+            <button onclick="selectRoomAndBook('Deluxe Heritage Room')" class="mt-auto w-full bg-gradient-to-r from-gold to-gold-dark text-white font-semibold py-3.5 rounded-xl shadow-md shadow-gold/20 hover:opacity-95 transition-opacity">
+              Select & Book Room →
+            </button>
+          </div>
+        </div>
+
+        <!-- Room 2 -->
+        <div class="room-item reveal delay-100 bg-white rounded-3xl overflow-hidden border border-gold/30 shadow-xl flex flex-col group" data-category="couple terrace">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80';"
+              alt="Terrace View Premium"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-4 left-4 bg-maroon text-gold-champagne text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">Best Seller</span>
+            <div class="absolute bottom-4 right-4 bg-espresso/90 backdrop-blur-sm text-gold-champagne font-bold px-4 py-1.5 rounded-full text-sm">
+              ₹1,999 <span class="text-xs font-normal text-ivory/75">/ night</span>
+            </div>
+          </div>
+          <div class="p-6 sm:p-7 flex-1 flex flex-col">
+            <h3 class="font-serif text-3xl font-bold text-espresso mb-2">Terrace View Premium</h3>
+            <p class="text-sm text-muted leading-relaxed mb-5">Our guest-favourite room located right next to the open rooftop terrace for effortless Amrit Vela and night Golden Temple darshan.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">👤 2–3 Guests</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">🕌 Direct Terrace Access</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">🛏️ King Bed</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">📺 Smart TV</span>
+            </div>
+            <button onclick="selectRoomAndBook('Terrace View Premium')" class="mt-auto w-full bg-gradient-to-r from-gold to-gold-dark text-white font-semibold py-3.5 rounded-xl shadow-md shadow-gold/20 hover:opacity-95 transition-opacity">
+              Select & Book Room →
+            </button>
+          </div>
+        </div>
+
+        <!-- Room 3 -->
+        <div class="room-item reveal bg-white rounded-3xl overflow-hidden border border-gold/20 shadow-lg flex flex-col group" data-category="family">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80';"
+              alt="Family Heritage Suite"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute bottom-4 right-4 bg-espresso/90 backdrop-blur-sm text-gold-champagne font-bold px-4 py-1.5 rounded-full text-sm">
+              ₹2,699 <span class="text-xs font-normal text-ivory/75">/ night</span>
+            </div>
+          </div>
+          <div class="p-6 sm:p-7 flex-1 flex flex-col">
+            <h3 class="font-serif text-3xl font-bold text-espresso mb-2">Family Heritage Suite</h3>
+            <p class="text-sm text-muted leading-relaxed mb-5">Generously proportioned suite with two comfortable double beds, ample luggage space, and a private en-suite bathroom with 24x7 hot water.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">👨‍👩‍👧‍👦 4 Guests</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">🛏️ 2 Double Beds</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">❄️ AC & Wi-Fi</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">🚿 24x7 Geyser</span>
+            </div>
+            <button onclick="selectRoomAndBook('Family Heritage Suite')" class="mt-auto w-full bg-gradient-to-r from-gold to-gold-dark text-white font-semibold py-3.5 rounded-xl shadow-md shadow-gold/20 hover:opacity-95 transition-opacity">
+              Select & Book Room →
+            </button>
+          </div>
+        </div>
+
+        <!-- Room 4 -->
+        <div class="room-item reveal delay-100 bg-white rounded-3xl overflow-hidden border border-gold/20 shadow-lg flex flex-col group" data-category="family terrace">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80';"
+              alt="Royal Darbar Family Suite"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-4 left-4 bg-gold text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow">Luxury Pick</span>
+            <div class="absolute bottom-4 right-4 bg-espresso/90 backdrop-blur-sm text-gold-champagne font-bold px-4 py-1.5 rounded-full text-sm">
+              ₹3,299 <span class="text-xs font-normal text-ivory/75">/ night</span>
+            </div>
+          </div>
+          <div class="p-6 sm:p-7 flex-1 flex flex-col">
+            <h3 class="font-serif text-3xl font-bold text-espresso mb-2">Royal Darbar Family Suite</h3>
+            <p class="text-sm text-muted leading-relaxed mb-5">Our largest luxury heritage suite for families up to 5 guests, featuring a cozy lounge area, complimentary morning chai, and priority terrace seating.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">👨‍👩‍👧‍👦 Up to 5 Guests</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">🕌 Priority Terrace</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">☕ Morning Chai</span>
+              <span class="bg-sand text-ink text-xs font-semibold px-3 py-1 rounded-lg">🛋️ Lounge Area</span>
+            </div>
+            <button onclick="selectRoomAndBook('Royal Darbar Family Suite')" class="mt-auto w-full bg-gradient-to-r from-gold to-gold-dark text-white font-semibold py-3.5 rounded-xl shadow-md shadow-gold/20 hover:opacity-95 transition-opacity">
+              Select & Book Room →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Included With Every Stay Strip -->
+      <div class="reveal mt-14 bg-espresso text-ivory rounded-3xl p-7 sm:p-9 border border-gold/25">
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-gold-champagne text-center mb-6">Included With Every Stay</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center text-xs sm:text-sm">
+          <div class="bg-white/5 p-4 rounded-xl border border-white/10">📶 High-Speed Fiber Wi-Fi</div>
+          <div class="bg-white/5 p-4 rounded-xl border border-white/10">🚿 24x7 Hot & Cold Water</div>
+          <div class="bg-white/5 p-4 rounded-xl border border-white/10">🕌 Open Terrace Access</div>
+          <div class="bg-white/5 p-4 rounded-xl border border-white/10">🧼 Daily Housekeeping</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 3: TERRACE VIEW (REAL GALLERY)
+  ====================================================================== -->
+  <section id="page-terrace" class="page-section">
+    <!-- Atmospheric Dark-Gold Header -->
+    <div class="bg-espresso text-white py-14 md:py-20 px-4 text-center border-b border-gold/25">
+      <div class="max-w-3xl mx-auto">
+        <span class="inline-block text-gold-champagne bg-gold/20 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">100% Authentic Darshan</span>
+        <h1 class="reveal font-serif text-4xl sm:text-6xl font-bold text-gold-champagne mb-4">Real Golden Temple Terrace Gallery</h1>
+        <p class="reveal delay-100 text-ivory/80 text-sm sm:text-base max-w-xl mx-auto">
+          Witness the timeless spiritual beauty of Sri Harmandir Sahib from our open rooftop—from peaceful Amrit Vela sunrises to glittering night illuminations. Click any photo to view full screen.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+      <!-- Interactive Gallery Filters -->
+      <div class="reveal flex flex-wrap justify-center gap-2.5 mb-10">
+        <button onclick="filterGallery('all', this)" class="gal-filter-btn bg-espresso text-gold-champagne font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow">All Views</button>
+        <button onclick="filterGallery('morning', this)" class="gal-filter-btn bg-white text-ink border border-gold/25 hover:border-gold font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full">Amrit Vela Morning</button>
+        <button onclick="filterGallery('daylight', this)" class="gal-filter-btn bg-white text-ink border border-gold/25 hover:border-gold font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full">Daylight</button>
+        <button onclick="filterGallery('night', this)" class="gal-filter-btn bg-white text-ink border border-gold/25 hover:border-gold font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full">Night Illumination</button>
+        <button onclick="filterGallery('rooftop', this)" class="gal-filter-btn bg-white text-ink border border-gold/25 hover:border-gold font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full">Rooftop Seating</button>
+      </div>
+
+      <!-- 6-Photo Gallery Grid with Lightbox -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="terraceGrid">
+        <!-- Photo 1 -->
+        <div class="gal-item reveal relative rounded-2xl overflow-hidden h-80 shadow-xl cursor-pointer group" data-gcat="night" onclick="openLightbox('https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1400&q=80', 'Night Illumination — Sri Harmandir Sahib')">
+          <img
+            src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1583821017783-4333717df070?auto=format&fit=crop&w=1200&q=80';"
+            alt="Golden Temple Night Illumination"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-espresso/95 via-espresso/40 to-transparent text-white">
+            <span class="text-gold-champagne text-[11px] font-bold uppercase tracking-widest">Night Illumination</span>
+            <h3 class="font-serif text-2xl font-bold mt-0.5">Glowing Golden Skyline</h3>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="gal-item reveal delay-100 relative rounded-2xl overflow-hidden h-80 shadow-xl cursor-pointer group" data-gcat="morning" onclick="openLightbox('https://images.unsplash.com/photo-1583821017783-4333717df070?auto=format&fit=crop&w=1400&q=80', 'Amrit Vela Morning Glow — 5:00 AM')">
+          <img
+            src="https://images.unsplash.com/photo-1583821017783-4333717df070?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=80';"
+            alt="Amrit Vela Morning Golden Temple"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-espresso/95 via-espresso/40 to-transparent text-white">
+            <span class="text-gold-champagne text-[11px] font-bold uppercase tracking-widest">Amrit Vela • 5:00 AM</span>
+            <h3 class="font-serif text-2xl font-bold mt-0.5">Peaceful Sunrise Darshan</h3>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="gal-item reveal delay-200 relative rounded-2xl overflow-hidden h-80 shadow-xl cursor-pointer group" data-gcat="daylight" onclick="openLightbox('https://images.unsplash.com/photo-1623059508779-2542c6e83753?auto=format&fit=crop&w=1400&q=80', 'Clear Daylight View — Sri Harmandir Sahib')">
+          <img
+            src="https://images.unsplash.com/photo-1623059508779-2542c6e83753?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=80';"
+            alt="Daylight Golden Temple"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-espresso/95 via-espresso/40 to-transparent text-white">
+            <span class="text-gold-champagne text-[11px] font-bold uppercase tracking-widest">Daylight • Clear Sky</span>
+            <h3 class="font-serif text-2xl font-bold mt-0.5">Radiant Golden Domes</h3>
+          </div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="gal-item reveal relative rounded-2xl overflow-hidden h-80 shadow-xl cursor-pointer group" data-gcat="rooftop" onclick="openLightbox('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=80', 'Open-Air Rooftop Seating Area')">
+          <img
+            src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80';"
+            alt="Rooftop Seating Area"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-espresso/95 via-espresso/40 to-transparent text-white">
+            <span class="text-gold-champagne text-[11px] font-bold uppercase tracking-widest">Rooftop Seating</span>
+            <h3 class="font-serif text-2xl font-bold mt-0.5">Cozy Open-Air Lounge</h3>
+          </div>
+        </div>
+
+        <!-- Photo 5 -->
+        <div class="gal-item reveal delay-100 relative rounded-2xl overflow-hidden h-80 shadow-xl cursor-pointer group" data-gcat="rooftop morning" onclick="openLightbox('https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=1400&q=80', 'Morning Amritsari Chai on the Terrace')">
+          <img
+            src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=80';"
+            alt="Morning Masala Chai on Terrace"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-espresso/95 via-espresso/40 to-transparent text-white">
+            <span class="text-gold-champagne text-[11px] font-bold uppercase tracking-widest">Morning Ritual</span>
+            <h3 class="font-serif text-2xl font-bold mt-0.5">Hot Chai With a View</h3>
+          </div>
+        </div>
+
+        <!-- Photo 6 -->
+        <div class="gal-item reveal delay-200 relative rounded-2xl overflow-hidden h-80 shadow-xl cursor-pointer group" data-gcat="night daylight" onclick="openLightbox('https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1400&q=80', 'Old Amritsar Heritage Skyline')">
+          <img
+            src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=1200&q=80';"
+            alt="Heritage Skyline Amritsar"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-espresso/95 via-espresso/40 to-transparent text-white">
+            <span class="text-gold-champagne text-[11px] font-bold uppercase tracking-widest">Twilight Serenity</span>
+            <h3 class="font-serif text-2xl font-bold mt-0.5">Evening Heritage Skyline</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Banner: Live Video Call on WhatsApp -->
+      <div class="reveal mt-12 bg-sand border-l-4 border-gold rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">100% Transparency Promise</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-1">Request a Live Video Call from Our Terrace</h3>
+          <p class="text-sm text-muted mt-1 max-w-2xl">Want to see the exact live Golden Temple view from our rooftop before confirming your room? Message us on WhatsApp at <strong>070091 22114</strong> and our host will happily show you live!</p>
+        </div>
+        <a href="https://wa.me/917009122114?text=Namaste%204N%20Home%20Stay!%20I%20would%20like%20to%20request%20a%20live%20video%20call%20of%20your%20Golden%20Temple%20terrace%20view." target="_blank" class="shrink-0 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-[#25D366]/25 transition-colors">
+          📹 Live Video on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 4: ABOUT & LOCATION
+  ====================================================================== -->
+  <section id="page-location" class="page-section py-14 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <!-- Storytelling Section with Photo Collage -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-16">
+        <div class="reveal">
+          <span class="inline-block text-gold-dark bg-gold/15 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">Our Heritage Story</span>
+          <h1 class="font-serif text-4xl sm:text-5xl font-bold text-espresso mb-4 leading-tight">Warm Punjabi Hospitality in Historic Katra Ahluwalia</h1>
+          <p class="text-muted text-sm sm:text-base leading-relaxed mb-4">
+            Nestled in the timeless lanes of Bansa Wala Bazar, Atta Mandi, <strong>4N Home Stay</strong> was created with one simple promise: to make every pilgrim, family, and traveller feel at home in the holy city of Amritsar.
+          </p>
+          <p class="text-muted text-sm sm:text-base leading-relaxed mb-6">
+            Unlike impersonal hotels, we stay <strong>Open 24 Hours</strong> with personal care, spotless rooms, local food recommendations, and our crowning jewel—a peaceful open rooftop terrace with a real view of Sri Harmandir Sahib.
+          </p>
+          <div class="bg-white p-5 rounded-2xl border border-gold/25 shadow-sm space-y-2.5 text-sm">
+            <p><strong class="text-gold-dark">📍 Address:</strong> Bansa Wala Bazar, Atta Mandi, Katra Ahluwalia, Amritsar, Amritsar Cantt., Punjab 143006</p>
+            <p><strong class="text-gold-dark">🕒 Hours:</strong> Open 24 Hours (All 7 Days — Late-Night Check-in Welcome)</p>
+            <p><strong class="text-gold-dark">📞 Phone & WhatsApp:</strong> <a href="tel:+917009122114" class="text-maroon font-bold hover:underline">070091 22114</a></p>
+          </div>
+        </div>
+
+        <!-- Photo Collage -->
+        <div class="reveal delay-100 grid grid-cols-2 gap-4">
+          <img
+            src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=80"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1583821017783-4333717df070?auto=format&fit=crop&w=900&q=80';"
+            alt="Golden Temple Near 4N Home Stay"
+            class="w-full h-64 object-cover rounded-2xl shadow-lg"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80';"
+            alt="Cozy Room Interior"
+            class="w-full h-64 object-cover rounded-2xl shadow-lg mt-6"
+          />
+        </div>
+      </div>
+
+      <!-- Interactive Google Map -->
+      <div class="reveal mb-16">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h2 class="font-serif text-3xl font-bold text-espresso">Find Us on Google Maps</h2>
+          <a href="https://maps.google.com/?q=Bansa+Wala+Bazar,+Atta+Mandi,+Katra+Ahluwalia,+Amritsar,+Punjab+143006" target="_blank" class="text-sm font-semibold text-gold-dark hover:underline">
+            Open Directions in Google Maps →
+          </a>
+        </div>
+        <iframe
+          class="w-full h-96 rounded-3xl border border-gold/25 shadow-xl"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Bansa+Wala+Bazar,+Atta+Mandi,+Katra+Ahluwalia,+Amritsar,+Punjab+143006&output=embed">
+        </iframe>
+      </div>
+
+      <!-- Explore Nearby Amritsar (4 Photo Cards) -->
+      <div class="mb-16">
+        <div class="reveal text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block text-gold-dark bg-gold/15 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">Prime Location</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-espresso">Explore Nearby Amritsar</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="reveal bg-white rounded-2xl overflow-hidden border border-gold/20 shadow-md group">
+            <div class="h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1583821017783-4333717df070?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=80';" alt="Sri Harmandir Sahib" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4">
+              <span class="text-xs font-bold text-gold-dark uppercase">Walking Distance</span>
+              <h3 class="font-serif text-xl font-bold text-espresso mt-0.5">Sri Harmandir Sahib</h3>
+              <p class="text-xs text-muted mt-1">Reach the Golden Temple complex within minutes on foot.</p>
+            </div>
+          </div>
+
+          <div class="reveal delay-100 bg-white rounded-2xl overflow-hidden border border-gold/20 shadow-md group">
+            <div class="h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80';" alt="Jallianwala Bagh" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4">
+              <span class="text-xs font-bold text-gold-dark uppercase">5–7 Mins Walk</span>
+              <h3 class="font-serif text-xl font-bold text-espresso mt-0.5">Jallianwala Bagh</h3>
+              <p class="text-xs text-muted mt-1">Historic national memorial & evening light-and-sound show.</p>
+            </div>
+          </div>
+
+          <div class="reveal delay-200 bg-white rounded-2xl overflow-hidden border border-gold/20 shadow-md group">
+            <div class="h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=900&q=80';" alt="Heritage Street & Amritsari Kulcha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4">
+              <span class="text-xs font-bold text-gold-dark uppercase">3–5 Mins Walk</span>
+              <h3 class="font-serif text-xl font-bold text-espresso mt-0.5">Heritage Street & Food</h3>
+              <p class="text-xs text-muted mt-1">Famous Amritsari kulcha, lassi, jalebi & phulkari markets.</p>
+            </div>
+          </div>
+
+          <div class="reveal delay-300 bg-white rounded-2xl overflow-hidden border border-gold/20 shadow-md group">
+            <div class="h-44 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=900&q=80';" alt="Partition Museum & Wagah Border" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4">
+              <span class="text-xs font-bold text-gold-dark uppercase">10 Mins / Cab Desk</span>
+              <h3 class="font-serif text-xl font-bold text-espresso mt-0.5">Partition Museum & Wagah</h3>
+              <p class="text-xs text-muted mt-1">Town Hall museum nearby & easy Wagah Border cab booking.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="max-w-3xl mx-auto">
+        <div class="reveal text-center mb-8">
+          <span class="inline-block text-gold-dark bg-gold/15 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-2">Helpful Info</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3 reveal">
+          <div class="faq-item bg-white rounded-2xl border border-gold/20 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-espresso">
+              <span>Can we check in late at night or early morning?</span>
+              <span class="faq-icon text-gold-dark text-2xl font-light transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content px-6 text-sm text-muted">
+              <p class="pb-4">Yes! 4N Home Stay is open 24 hours a day. Simply mention your arrival time on WhatsApp and our host will be ready to welcome you.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-gold/20 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-espresso">
+              <span>Is the Golden Temple terrace view open to all guests?</span>
+              <span class="faq-icon text-gold-dark text-2xl font-light transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content px-6 text-sm text-muted">
+              <p class="pb-4">Absolutely! Every guest staying at 4N Home Stay has complimentary access to our open rooftop terrace for both Amrit Vela morning and evening darshan.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-gold/20 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-espresso">
+              <span>Is the homestay safe for families and solo women travellers?</span>
+              <span class="faq-icon text-gold-dark text-2xl font-light transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content px-6 text-sm text-muted">
+              <p class="pb-4">Yes, we are a family-friendly heritage homestay with 24x7 staff presence, secure entry, and a peaceful, respectful environment.</p>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white rounded-2xl border border-gold/20 overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-espresso">
+              <span>What payment options are accepted?</span>
+              <span class="faq-icon text-gold-dark text-2xl font-light transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content px-6 text-sm text-muted">
+              <p class="pb-4">We accept UPI (Google Pay, PhonePe, Paytm), cash, and bank transfers. You can confirm your booking directly on WhatsApp with zero third-party commission.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PAGE 5: BOOK NOW (ONLINE WHATSAPP BOOKING)
+  ====================================================================== -->
+  <section id="page-book" class="page-section py-14 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-gold-dark bg-gold/15 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">Instant Direct Reservation</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-espresso mb-3">Book Your Stay on WhatsApp</h1>
+        <p class="text-muted text-sm sm:text-base">Select your dates, room, and optional add-ons. Your complete booking order will automatically open on our official WhatsApp (<strong>070091 22114</strong>).</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Interactive Booking Form -->
+        <div class="lg:col-span-7 reveal bg-white rounded-3xl p-6 sm:p-9 border border-gold/25 shadow-xl shadow-espresso/5">
+          <form id="bookingForm" onsubmit="sendWhatsAppBooking(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="guestName" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Full Name *</label>
+                <input type="text" id="guestName" required placeholder="e.g., Harpreet Singh" class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold" />
+              </div>
+
+              <div>
+                <label for="guestPhone" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Mobile / WhatsApp Number *</label>
+                <input type="tel" id="guestPhone" required placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold" />
+              </div>
+
+              <div>
+                <label for="checkIn" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Check-in Date *</label>
+                <input type="date" id="checkIn" required onchange="updateBookingSummary()" class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold" />
+              </div>
+
+              <div>
+                <label for="checkOut" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Check-out Date *</label>
+                <input type="date" id="checkOut" required onchange="updateBookingSummary()" class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold" />
+              </div>
+
+              <div>
+                <label for="roomType" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Select Room *</label>
+                <select id="roomType" onchange="updateBookingSummary()" class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold">
+                  <option value="Deluxe Heritage Room" data-price="1499" data-img="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80">Deluxe Heritage Room — ₹1,499/night</option>
+                  <option value="Terrace View Premium" data-price="1999" data-img="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" selected>Terrace View Premium — ₹1,999/night</option>
+                  <option value="Family Heritage Suite" data-price="2699" data-img="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80">Family Heritage Suite — ₹2,699/night</option>
+                  <option value="Royal Darbar Family Suite" data-price="3299" data-img="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80">Royal Darbar Family Suite — ₹3,299/night</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="guests" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Total Guests *</label>
+                <select id="guests" onchange="updateBookingSummary()" class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold">
+                  <option value="1 Guest">1 Guest</option>
+                  <option value="2 Guests" selected>2 Guests</option>
+                  <option value="3 Guests">3 Guests</option>
+                  <option value="4 Guests">4 Guests</option>
+                  <option value="5+ Guests (Family Group)">5+ Guests (Family Group)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Optional Add-ons -->
+            <div class="pt-2">
+              <span class="block text-xs font-bold uppercase tracking-wider text-espresso mb-2.5">Optional Add-Ons</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gold/20 bg-ivory cursor-pointer hover:border-gold transition-colors">
+                  <input type="checkbox" id="addonPickup" value="499" onchange="updateBookingSummary()" class="w-4 h-4 accent-gold" />
+                  <div class="text-xs">
+                    <strong class="block text-espresso">Railway / Airport Pickup</strong>
+                    <span class="text-muted">+ ₹499 one-way</span>
+                  </div>
+                </label>
+
+                <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gold/20 bg-ivory cursor-pointer hover:border-gold transition-colors">
+                  <input type="checkbox" id="addonEarly" value="399" onchange="updateBookingSummary()" class="w-4 h-4 accent-gold" />
+                  <div class="text-xs">
+                    <strong class="block text-espresso">Guaranteed Early Check-in</strong>
+                    <span class="text-muted">+ ₹399 (before 9 AM)</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="notes" class="block text-xs font-bold uppercase tracking-wider text-espresso mb-1.5">Arrival Time / Special Request (Optional)</label>
+              <textarea id="notes" rows="3" placeholder="e.g., Arriving at 6 AM by Shatabdi Express, extra mattress, Wagah Border cab..." class="w-full px-4 py-3 rounded-xl border border-gold/25 bg-ivory text-ink text-sm focus:outline-none focus:border-gold"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold py-4 rounded-xl shadow-lg shadow-[#25D366]/30 flex items-center justify-center gap-2 text-base transition-all hover:-translate-y-0.5">
+              💬 Confirm Booking on WhatsApp Now
+            </button>
+
+            <div id="bookingFeedback" class="hidden text-center text-sm font-medium text-gold-dark bg-gold/10 py-3 px-4 rounded-xl">
+              Opening WhatsApp with your formatted booking details...
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Live Luxury Booking Summary Card -->
+        <div class="lg:col-span-5 reveal delay-100 lg:sticky lg:top-24">
+          <div class="bg-espresso text-ivory rounded-3xl overflow-hidden border border-gold/30 shadow-2xl">
+            <div class="relative h-48">
+              <img
+                id="summaryImg"
+                src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80';"
+                alt="Selected Room Preview"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/30 to-transparent"></div>
+              <div class="absolute bottom-4 left-5 right-5">
+                <span class="text-[11px] uppercase tracking-widest text-gold-champagne font-bold">Your Selected Stay</span>
+                <h3 id="summaryRoomName" class="font-serif text-2xl font-bold text-white">Terrace View Premium</h3>
+              </div>
+            </div>
+
+            <div class="p-6 space-y-4 text-sm">
+              <div class="flex justify-between text-ivory/80 border-b border-white/10 pb-3">
+                <span>Stay Duration</span>
+                <strong id="summaryNights" class="text-white">1 Night</strong>
+              </div>
+              <div class="flex justify-between text-ivory/80 border-b border-white/10 pb-3">
+                <span>Room Tariff</span>
+                <strong id="summaryRoomCost" class="text-white">₹1,999</strong>
+              </div>
+              <div id="summaryAddonsRow" class="hidden flex justify-between text-ivory/80 border-b border-white/10 pb-3">
+                <span>Selected Add-ons</span>
+                <strong id="summaryAddonsCost" class="text-gold-champagne">₹0</strong>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <span class="text-base font-semibold text-gold-champagne">Estimated Total</span>
+                <strong id="summaryTotal" class="font-serif text-3xl font-bold text-gold-champagne">₹1,999</strong>
+              </div>
+
+              <div class="bg-white/5 border border-gold/20 rounded-xl p-4 text-xs text-ivory/75 space-y-1.5 mt-4">
+                <p>✅ No online prepayment required to inquire</p>
+                <p>✅ Direct confirmation from 4N Home Stay Desk</p>
+                <p>✅ Free Golden Temple terrace access included</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FULLSCREEN LIGHTBOX MODAL ==================== -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-espresso/95 backdrop-blur-md hidden items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 w-12 h-12 rounded-full border border-white/30 text-white text-2xl flex items-center justify-center hover:bg-white/10" aria-label="Close Lightbox">
+      &times;
+    </button>
+    <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="Full View" class="w-full max-h-[78vh] object-contain rounded-2xl shadow-2xl mx-auto" />
+      <p id="lightboxCaption" class="font-serif text-2xl text-gold-champagne mt-4"></p>
+    </div>
+  </div>
+
+  <!-- ==================== LUXURY FOOTER ==================== -->
+  <footer class="bg-espresso text-ivory/80 pt-16 pb-8 border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold to-gold-dark text-white flex items-center justify-center font-serif text-xl font-bold">4N</div>
+            <h3 class="font-serif text-2xl font-bold text-gold-champagne">4N Home Stay</h3>
+          </div>
+          <p class="text-sm leading-relaxed text-ivory/70">
+            A luxury heritage homestay in Katra Ahluwalia, Amritsar offering spotless rooms, 24-hour check-in, and an authentic rooftop view of Sri Harmandir Sahib.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-gold-champagne mb-4">Explore Pages</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-gold-champagne transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('rooms')" class="hover:text-gold-champagne transition-colors">Rooms & Suites</button></li>
+            <li><button onclick="navigateTo('terrace')" class="hover:text-gold-champagne transition-colors">Real Terrace View</button></li>
+            <li><button onclick="navigateTo('location')" class="hover:text-gold-champagne transition-colors">About & Location</button></li>
+            <li><button onclick="navigateTo('book')" class="hover:text-gold-champagne transition-colors">Online WhatsApp Booking</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-gold-champagne mb-4">24x7 Reception Desk</h3>
+          <p class="text-sm mb-2.5">📍 Bansa Wala Bazar, Atta Mandi, Katra Ahluwalia, Amritsar, Amritsar Cantt., Punjab 143006</p>
+          <p class="text-sm mb-2.5">📞 <a href="tel:+917009122114" class="text-gold-champagne font-semibold hover:underline">070091 22114</a></p>
+          <p class="text-sm flex items-center gap-2"><span class="live-dot w-2 h-2 rounded-full bg-[#25D366]"></span> Open 24 Hours Everyday</p>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-ivory/50">
+        © 2026 4N Home Stay, Amritsar. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== STICKY MOBILE BOTTOM ACTION BAR ==================== -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gold/25 p-2.5 flex gap-2.5 shadow-[0_-6px_20px_rgba(0,0,0,0.1)]">
+    <a href="tel:+917009122114" class="flex-1 bg-sand text-espresso font-bold text-sm py-3 rounded-xl text-center">
+      📞 Call 24x7
+    </a>
+    <button onclick="navigateTo('book')" class="flex-1 bg-gradient-to-r from-gold to-gold-dark text-white font-bold text-sm py-3 rounded-xl text-center shadow-md shadow-gold/25">
+      💬 Book on WhatsApp
+    </button>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. 5-Page Smooth Navigation
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      // Desktop Nav Active State
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav') === pageId;
+        if (btn.getAttribute('data-nav') !== 'book') {
+          btn.classList.toggle('active', isCurrent);
+          btn.classList.toggle('text-gold-dark', isCurrent);
+          btn.classList.toggle('font-semibold', isCurrent);
+        }
+      });
+
+      // Mobile Nav Active State
+      document.querySelectorAll('[data-mnav]').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-mnav') === pageId;
+        if (btn.getAttribute('data-mnav') !== 'book') {
+          btn.classList.toggle('text-gold-champagne', isCurrent);
+          btn.classList.toggle('text-ivory', !isCurrent);
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(initRevealObserver, 60);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const isOpen = menu.classList.contains('opacity-100');
+      menu.classList.toggle('opacity-100', !isOpen);
+      menu.classList.toggle('pointer-events-auto', !isOpen);
+      menu.classList.toggle('opacity-0', isOpen);
+      menu.classList.toggle('pointer-events-none', isOpen);
+    }
+
+    function mobileNav(pageId) {
+      toggleMobileMenu();
+      navigateTo(pageId);
+    }
+
+    // 2. GPU-Accelerated Scroll-Reveal Observer
+    let revealObserver;
+    function initRevealObserver() {
+      if (revealObserver) revealObserver.disconnect();
+      const elements = document.querySelectorAll('.page-section.active .reveal');
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      elements.forEach(el => {
+        el.classList.remove('visible');
+        revealObserver.observe(el);
+      });
+    }
+
+    // 3. Home Floating Quick-Booking Bar -> Carry Values to Book Page
+    function carryQuickBooking(e) {
+      e.preventDefault();
+      document.getElementById('checkIn').value = document.getElementById('qbCheckIn').value;
+      document.getElementById('checkOut').value = document.getElementById('qbCheckOut').value;
+      document.getElementById('guests').value = document.getElementById('qbGuests').value;
+      updateBookingSummary();
+      navigateTo('book');
+    }
+
+    // 4. Rooms Page Category Filter
+    function filterRooms(category, btnEl) {
+      document.querySelectorAll('.room-filter-btn').forEach(b => {
+        b.className = 'room-filter-btn bg-white text-ink border border-gold/25 hover:border-gold font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full transition-all';
+      });
+      btnEl.className = 'room-filter-btn bg-espresso text-gold-champagne font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow transition-all';
+
+      document.querySelectorAll('.room-item').forEach(card => {
+        const cats = card.getAttribute('data-category');
+        card.style.display = (category === 'all' || cats.includes(category)) ? 'flex' : 'none';
+      });
+    }
+
+    // 5. Terrace Gallery Filter
+    function filterGallery(category, btnEl) {
+      document.querySelectorAll('.gal-filter-btn').forEach(b => {
+        b.className = 'gal-filter-btn bg-white text-ink border border-gold/25 hover:border-gold font-medium text-xs sm:text-sm px-5 py-2.5 rounded-full';
+      });
+      btnEl.className = 'gal-filter-btn bg-espresso text-gold-champagne font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow';
+
+      document.querySelectorAll('.gal-item').forEach(item => {
+        const cats = item.getAttribute('data-gcat');
+        item.style.display = (category === 'all' || cats.includes(category)) ? 'block' : 'none';
+      });
+    }
+
+    // 6. Fullscreen Lightbox Modal
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightboxModal');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 7. FAQ Accordion
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // 8. Select Room & Jump to Booking Page
+    function selectRoomAndBook(roomName) {
+      const select = document.getElementById('roomType');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === roomName) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      updateBookingSummary();
+      navigateTo('book');
+    }
+
+    // 9. Default Dates & Live Luxury Summary Card Calculator
+    function setDefaultDates() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const fmt = d => d.toISOString().split('T')[0];
+
+      ['qbCheckIn', 'checkIn'].forEach(id => {
+        const el = document.getElementById(id);
+        el.min = fmt(today);
+        el.value = fmt(today);
+      });
+      ['qbCheckOut', 'checkOut'].forEach(id => {
+        const el = document.getElementById(id);
+        el.min = fmt(tomorrow);
+        el.value = fmt(tomorrow);
+      });
+      updateBookingSummary();
+    }
+
+    function updateBookingSummary() {
+      const checkIn = new Date(document.getElementById('checkIn').value);
+      const checkOut = new Date(document.getElementById('checkOut').value);
+      const roomSelect = document.getElementById('roomType');
+      const selectedOpt = roomSelect.options[roomSelect.selectedIndex];
+
+      const roomName = selectedOpt.value;
+      const pricePerNight = Number(selectedOpt.dataset.price) || 1999;
+      const roomImg = selectedOpt.dataset.img;
+
+      let nights = Math.round((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+      if (isNaN(nights) || nights < 1) nights = 1;
+
+      const roomCost = nights * pricePerNight;
+
+      let addonsCost = 0;
+      if (document.getElementById('addonPickup').checked) addonsCost += 499;
+      if (document.getElementById('addonEarly').checked) addonsCost += 399;
+
+      const grandTotal = roomCost + addonsCost;
+
+      document.getElementById('summaryImg').src = roomImg;
+      document.getElementById('summaryRoomName').textContent = roomName;
+      document.getElementById('summaryNights').textContent = `${nights} Night${nights > 1 ? 's' : ''}`;
+      document.getElementById('summaryRoomCost').textContent = `₹${roomCost.toLocaleString('en-IN')}`;
+
+      const addonsRow = document.getElementById('summaryAddonsRow');
+      if (addonsCost > 0) {
+        addonsRow.classList.remove('hidden');
+        document.getElementById('summaryAddonsCost').textContent = `₹${addonsCost.toLocaleString('en-IN')}`;
+      } else {
+        addonsRow.classList.add('hidden');
+      }
+
+      document.getElementById('summaryTotal').textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+    }
+
+    // 10. Automatic WhatsApp Booking Order to 070091 22114
+    function sendWhatsAppBooking(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('guestName').value.trim();
+      const phone = document.getElementById('guestPhone').value.trim();
+      const checkIn = document.getElementById('checkIn').value;
+      const checkOut = document.getElementById('checkOut').value;
+      const room = document.getElementById('roomType').value;
+      const guests = document.getElementById('guests').value;
+      const notes = document.getElementById('notes').value.trim() || 'None';
+      const total = document.getElementById('summaryTotal').textContent;
+
+      const addons = [];
+      if (document.getElementById('addonPickup').checked) addons.push('Railway/Airport Pickup (₹499)');
+      if (document.getElementById('addonEarly').checked) addons.push('Early Check-in (₹399)');
+      const addonsText = addons.length ? addons.join(', ') : 'None';
+
+      const message =
+        `Namaste 4N Home Stay! 🙏%0A` +
+        `New Room Booking Request:%0A%0A` +
+        `👤 *Guest Name:* ${encodeURIComponent(name)}%0A` +
+        `📞 *Phone:* ${encodeURIComponent(phone)}%0A` +
+        `🛏️ *Room:* ${encodeURIComponent(room)}%0A` +
+        `📅 *Check-in:* ${encodeURIComponent(checkIn)}%0A` +
+        `📅 *Check-out:* ${encodeURIComponent(checkOut)}%0A` +
+        `👨‍👩‍👧‍👦 *Guests:* ${encodeURIComponent(guests)}%0A` +
+        `✨ *Add-ons:* ${encodeURIComponent(addonsText)}%0A` +
+        `💰 *Estimated Total:* ${encodeURIComponent(total)}%0A` +
+        `📝 *Special Request:* ${encodeURIComponent(notes)}%0A%0A` +
+        `Please confirm availability.`;
+
+      document.getElementById('bookingFeedback').classList.remove('hidden');
+      window.open(`https://wa.me/917009122114?text=${message}`, '_blank');
+    }
+
+    // Initialize on Page Load
+    window.addEventListener('DOMContentLoaded', () => {
+      setDefaultDates();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
